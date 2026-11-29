@@ -36,4 +36,17 @@ Keyword selection:
 - Content mapping: How to Merge PDF Files Online for Free: A Step-by-Step Guide (blog/how-to-merge-pdf-files-online.html).
 - Product-fit note: PDF Master's current Merge tool uses the order shown in the Selected files list and does not currently offer drag-to-reorder controls. The article states this limitation rather than promising a feature the site does not have.
 
-Avoid repeating the compression topic. Check this content map and the live blog index before choosing future article topics.
+## 29 November 2026: PDF page numbering
+
+Seed keyword reviewed: add page numbers to PDF.
+Research method: OpenSEO keyword research was attempted for the PDF Master project, but the service returned INSUFFICIENT_CREDITS. A public Google results review was used instead. Results for this task include established PDF tools and answer pages from Adobe Acrobat, Smallpdf, and Sejda. This supports a clear how-to / task-completion intent, but no search-volume, keyword-difficulty, CPC, or numeric competition figures are claimed.
+
+Keyword selection:
+- Primary target: add page numbers to a PDF online.
+- Supporting terms: add page numbers to PDF; number PDF pages; insert page numbers in PDF; PDF page numbering; choose a starting number for PDF pages; bottom-center page numbers.
+- Search intent: informational how-to with immediate task completion. Search results focus on selecting a PDF, choosing a numbering sequence, applying the numbers, and downloading or reviewing the result.
+- Competition note: the broad query is served by well-known PDF brands, so the article focuses on the more specific online how-to intent and differentiates itself by accurately explaining PDF Master's current controls and limitations. No numeric competition claim is made.
+- Content mapping: How to Add Page Numbers to a PDF Online: A Step-by-Step Guide (blog/add-page-numbers-to-pdf.html).
+- Product-fit note: PDF Master's current Page Numbers tool adds plain 11-point Helvetica numbers at the bottom center of every page. It lets users set a positive whole-number starting value, but does not offer page ranges, a cover-page skip, custom positions, or custom number formats. The article describes these limits and a split-number-merge workaround for an unnumbered cover.
+
+Avoid repeating the compression, merging, splitting, rotation, or page-numbering topics. Check this content map and the live blog index before choosing future article topics.
