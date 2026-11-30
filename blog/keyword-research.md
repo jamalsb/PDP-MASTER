@@ -50,3 +50,19 @@ Keyword selection:
 - Product-fit note: PDF Master's current Page Numbers tool adds plain 11-point Helvetica numbers at the bottom center of every page. It lets users set a positive whole-number starting value, but does not offer page ranges, a cover-page skip, custom positions, or custom number formats. The article describes these limits and a split-number-merge workaround for an unnumbered cover.
 
 Avoid repeating the compression, merging, splitting, rotation, or page-numbering topics. Check this content map and the live blog index before choosing future article topics.
+
+## 30 November 2026: Deleting PDF pages
+
+Seed keyword reviewed: delete pages from PDF online.
+Research method: OpenSEO keyword research was attempted for the PDF Master project, but the connected service returned INSUFFICIENT_CREDITS. Public Google search results were reviewed instead. The results included dedicated page-removal tools and guides from PDFWix, Mergevanta, and pdfcosmos. They show a clear task-completion intent: users want to enter page numbers or ranges, remove unwanted pages, and download the remaining document. No search-volume, keyword-difficulty, CPC, or numeric competition figures are claimed.
+
+Keyword selection:
+- Primary target: delete pages from PDF online.
+- Supporting terms: remove pages from a PDF; delete selected PDF pages; delete PDF pages by number; remove pages from PDF online; PDF page deletion; delete multiple pages from a PDF.
+- Search intent: informational how-to with immediate task completion. The article explains how to enter page numbers and closed ranges, review the output, and choose between deleting and extracting pages.
+- Competition note: the public results include both established PDF brands and smaller specialist utilities. The article targets a specific how-to phrase and differentiates itself by accurately documenting PDF Master's page-number syntax, one-file workflow, and current interface limits. No numeric competition claim is made.
+- Content mapping: How to Delete Pages from a PDF Online: A Simple Guide (blog/delete-pages-from-pdf.html).
+- Product-fit note: PDF Master's current Delete Pages tool accepts one PDF and comma-separated page numbers or closed ranges such as 2, 4-6. It requires at least one page to remain, does not provide thumbnail selection or automatic blank-page detection, and creates a separate download named pdf-master-pages-deleted.pdf. The article states these limits rather than promising unsupported features.
+- Public SERP references reviewed: https://www.pdfwix.com/remove-pages ; https://mergevanta.vercel.app/remove-pdf-pages ; https://pdfcosmos.com/delete-pages/.
+
+Avoid repeating the compression, merging, splitting, rotation, page-numbering, or page-deletion topics. Check this content map and the live blog index before choosing future article topics.
