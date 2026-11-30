@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Remove selected pages from a PDF</title>
+  <desc id="desc">A stack of document pages on the left, selected sheets moving away through a blue arrow, and a smaller finished document stack on the right.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07152d"/>
+      <stop offset=".55" stop-color="#102a55"/>
+      <stop offset="1" stop-color="#061326"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dce8ff"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#168bff"/>
+      <stop offset="1" stop-color="#63c8ff"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6969"/>
+      <stop offset="1" stop-color="#d71939"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18"/>
+      <feOffset dy="18"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".42"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="lines" width="1" height="1">
+      <rect width="1" height="1" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="150" cy="140" r="280" fill="#1c5bb5" opacity=".18"/>
+  <circle cx="1460" cy="780" r="320" fill="#0a4c9c" opacity=".16"/>
+  <g opacity=".22" fill="#2b82e8">
+    <circle cx="80" cy="760" r="5"/><circle cx="116" cy="760" r="5"/><circle cx="152" cy="760" r="5"/><circle cx="188" cy="760" r="5"/>
+    <circle cx="80" cy="796" r="5"/><circle cx="116" cy="796" r="5"/><circle cx="152" cy="796" r="5"/><circle cx="188" cy="796" r="5"/>
+    <circle cx="1390" cy="145" r="5"/><circle cx="1426" cy="145" r="5"/><circle cx="1462" cy="145" r="5"/><circle cx="1498" cy="145" r="5"/>
+    <circle cx="1390" cy="181" r="5"/><circle cx="1426" cy="181" r="5"/><circle cx="1462" cy="181" r="5"/><circle cx="1498" cy="181" r="5"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(110 260)">
+    <rect x="38" y="64" width="420" height="510" rx="22" fill="#a9c1e9" opacity=".65"/>
+    <rect x="24" y="44" width="420" height="510" rx="22" fill="#d2e0f6"/>
+    <rect x="10" y="22" width="420" height="510" rx="22" fill="url(#paper)"/>
+    <rect x="58" y="82" width="324" height="178" rx="14" fill="#b9d8ff"/>
+    <path d="M70 225 L155 142 L221 194 L275 132 L370 225 Z" fill="#438de4" opacity=".85"/>
+    <circle cx="322" cy="120" r="22" fill="#ffc85a"/>
+    <g fill="#9bb3d7" opacity=".82">
+      <rect x="60" y="300" width="320" height="16" rx="8"/>
+      <rect x="60" y="340" width="290" height="16" rx="8"/>
+      <rect x="60" y="380" width="320" height="16" rx="8"/>
+      <rect x="60" y="420" width="260" height="16" rx="8"/>
+      <rect x="60" y="460" width="300" height="16" rx="8"/>
+    </g>
+  </g>
+  <g filter="url(#shadow)" transform="translate(1100 315)">
+    <rect x="32" y="48" width="360" height="440" rx="20" fill="#a9c1e9" opacity=".65"/>
+    <rect x="16" y="26" width="360" height="440" rx="20" fill="#d2e0f6"/>
+    <rect x="0" y="0" width="360" height="440" rx="20" fill="url(#paper)"/>
+    <rect x="44" y="48" width="272" height="154" rx="12" fill="#b9d8ff"/>
+    <path d="M54 183 L126 113 L178 153 L224 99 L306 183 Z" fill="#438de4" opacity=".85"/>
+    <circle cx="268" cy="86" r="18" fill="#ffc85a"/>
+    <g fill="#9bb3d7" opacity=".82">
+      <rect x="44" y="236" width="272" height="14" rx="7"/>
+      <rect x="44" y="273" width="246" height="14" rx="7"/>
+      <rect x="44" y="310" width="272" height="14" rx="7"/>
+      <rect x="44" y="347" width="218" height="14" rx="7"/>
+      <rect x="44" y="384" width="254" height="14" rx="7"/>
+    </g>
+  </g>
+  <g filter="url(#shadow)" transform="translate(625 330) rotate(-7 150 200)">
+    <rect x="0" y="0" width="250" height="340" rx="18" fill="url(#paper)"/>
+    <rect x="30" y="32" width="190" height="112" rx="10" fill="#b9d8ff"/>
+    <path d="M38 128 L91 80 L128 110 L163 70 L214 128 Z" fill="#438de4" opacity=".85"/>
+    <circle cx="183" cy="60" r="14" fill="#ffc85a"/>
+    <g fill="#9bb3d7" opacity=".82">
+      <rect x="30" y="176" width="190" height="12" rx="6"/>
+      <rect x="30" y="207" width="174" height="12" rx="6"/>
+      <rect x="30" y="238" width="190" height="12" rx="6"/>
+      <rect x="30" y="269" width="152" height="12" rx="6"/>
+      <rect x="30" y="300" width="180" height="12" rx="6"/>
+    </g>
+  </g>
+  <g filter="url(#shadow)" transform="translate(830 360) rotate(8 130 175)">
+    <rect x="0" y="0" width="230" height="310" rx="18" fill="url(#paper)"/>
+    <rect x="28" y="30" width="174" height="100" rx="10" fill="#b9d8ff"/>
+    <path d="M36 116 L86 75 L119 99 L151 62 L195 116 Z" fill="#438de4" opacity=".85"/>
+    <circle cx="171" cy="53" r="13" fill="#ffc85a"/>
+    <g fill="#9bb3d7" opacity=".82">
+      <rect x="28" y="160" width="174" height="11" rx="5.5"/>
+      <rect x="28" y="189" width="158" height="11" rx="5.5"/>
+      <rect x="28" y="218" width="174" height="11" rx="5.5"/>
+      <rect x="28" y="247" width="139" height="11" rx="5.5"/>
+      <rect x="28" y="276" width="164" height="11" rx="5.5"/>
+    </g>
+  </g>
+  <path d="M520 240 C690 70 990 85 1110 245" fill="none" stroke="url(#blue)" stroke-width="16" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M1078 175 L1138 254 L1048 245 Z" fill="#63c8ff" filter="url(#glow)"/>
+  <path d="M510 450 H600 M1030 520 H1100" stroke="#168bff" stroke-width="10" stroke-linecap="round" opacity=".75" filter="url(#glow)"/>
+  <g transform="translate(800 735)" filter="url(#glow)">
+    <circle r="72" fill="url(#red)"/>
+    <circle r="58" fill="#e82d4c"/>
+    <rect x="-30" y="-7" width="60" height="14" rx="7" fill="#fff"/>
+  </g>
+  <ellipse cx="800" cy="835" rx="230" ry="18" fill="#168bff" opacity=".12" filter="url(#glow)"/>
+</svg>
