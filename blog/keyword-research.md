@@ -49,8 +49,6 @@ Keyword selection:
 - Content mapping: How to Add Page Numbers to a PDF Online: A Step-by-Step Guide (blog/add-page-numbers-to-pdf.html).
 - Product-fit note: PDF Master's current Page Numbers tool adds plain 11-point Helvetica numbers at the bottom center of every page. It lets users set a positive whole-number starting value, but does not offer page ranges, a cover-page skip, custom positions, or custom number formats. The article describes these limits and a split-number-merge workaround for an unnumbered cover.
 
-Avoid repeating the compression, merging, splitting, rotation, or page-numbering topics. Check this content map and the live blog index before choosing future article topics.
-
 ## 30 November 2026: Deleting PDF pages
 
 Seed keyword reviewed: delete pages from PDF online.
@@ -65,4 +63,18 @@ Keyword selection:
 - Product-fit note: PDF Master's current Delete Pages tool accepts one PDF and comma-separated page numbers or closed ranges such as 2, 4-6. It requires at least one page to remain, does not provide thumbnail selection or automatic blank-page detection, and creates a separate download named pdf-master-pages-deleted.pdf. The article states these limits rather than promising unsupported features.
 - Public SERP references reviewed: https://www.pdfwix.com/remove-pages ; https://mergevanta.vercel.app/remove-pdf-pages ; https://pdfcosmos.com/delete-pages/.
 
-Avoid repeating the compression, merging, splitting, rotation, page-numbering, or page-deletion topics. Check this content map and the live blog index before choosing future article topics.
+## 1 December 2026: PDF watermarks
+
+Seed keyword reviewed: add watermark to PDF online.
+Research method: OpenSEO keyword research was attempted for the PDF Master project using the United States / English market, but the connected service returned INSUFFICIENT_CREDITS. Public Google search results were reviewed instead. The results show a clear tool-seeking and task-completion intent: users want to add a visible text or image mark, choose its appearance, and download a marked PDF. No search-volume, keyword-difficulty, CPC, or numeric competition figures are claimed.
+
+Keyword selection:
+- Primary target: add watermark to PDF online.
+- Supporting terms: add text watermark to PDF; watermark PDF online free; PDF watermark opacity; add CONFIDENTIAL watermark to PDF; mark a PDF as draft.
+- Search intent: informational how-to with immediate task completion. Search results are dominated by dedicated watermark tools and step-by-step instructions for choosing a watermark, setting opacity or rotation, and saving the result.
+- Competition note: the SERP is competitive and includes established PDF brands as well as specialist utilities. OpenSEO did not return metrics, so no numeric ranking-difficulty claim is made. The article targets a precise online how-to phrase and differentiates itself by documenting PDF Master's actual text-only controls, fixed diagonal placement, three opacity presets, all-pages behaviour, and local browser processing.
+- Content mapping: How to Add a Watermark to a PDF Online: A Simple Guide (blog/add-watermark-to-pdf.html).
+- Product-fit note: PDF Master's current Watermark tool accepts one PDF and text up to 80 characters. It applies bold grey Helvetica text at a fixed 45-degree angle around the centre of every page. Opacity presets are Light (15%), Medium (25%), and Dark (40%). It does not support image/logo watermarks, page-range selection, custom font/colour/position, or a live preview. The article states these limits and explains that a watermark is not access control or redaction.
+- Public SERP references reviewed: https://www.mediaextractr.com/tools/add-watermark-to-pdf ; https://www.pdfella.com/watermark-pdf ; https://isavepdf.com/watermark-pdf ; https://doc-lab.net/watermark-pdf/ ; https://helpx.adobe.com/acrobat/desktop/edit-documents/add-backgrounds-and-watermarks/add-watermarks.html .
+
+Avoid repeating the compression, merging, splitting, rotation, page-numbering, page-deletion, or watermarking topics. Check this content map and the live blog index before choosing future articles.
