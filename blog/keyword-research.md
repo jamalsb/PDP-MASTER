@@ -77,4 +77,18 @@ Keyword selection:
 - Product-fit note: PDF Master's current Watermark tool accepts one PDF and text up to 80 characters. It applies bold grey Helvetica text at a fixed 45-degree angle around the centre of every page. Opacity presets are Light (15%), Medium (25%), and Dark (40%). It does not support image/logo watermarks, page-range selection, custom font/colour/position, or a live preview. The article states these limits and explains that a watermark is not access control or redaction.
 - Public SERP references reviewed: https://www.mediaextractr.com/tools/add-watermark-to-pdf ; https://www.pdfella.com/watermark-pdf ; https://isavepdf.com/watermark-pdf ; https://doc-lab.net/watermark-pdf/ ; https://helpx.adobe.com/acrobat/desktop/edit-documents/add-backgrounds-and-watermarks/add-watermarks.html .
 
-Avoid repeating the compression, merging, splitting, rotation, page-numbering, page-deletion, or watermarking topics. Check this content map and the live blog index before choosing future articles.
+## 2 December 2026: Reordering PDF pages
+
+Seed keyword reviewed: reorder PDF pages online.
+Research method: OpenSEO keyword research was attempted for the PDF Master project using the United States / English market, but the connected service returned INSUFFICIENT_CREDITS. Public Google search results were reviewed instead. Results included Sejda Organize PDF, Smallpdf Organize PDF, PDFWix Organize PDF, PanaPDF Organize PDF, and Codanics Organise PDF. These results show clear task-completion intent: users want to change the order of pages in an existing PDF, review the sequence, and download the reorganised document. No search-volume, keyword-difficulty, CPC, or numeric competition figures are claimed.
+
+Keyword selection:
+- Primary target: reorder PDF pages online.
+- Supporting terms: rearrange PDF pages; change PDF page order; move pages in a PDF; how to put PDF pages in order; reorder PDF pages without Acrobat.
+- Search intent: informational how-to with immediate task completion. The public results consistently describe selecting a PDF, changing the sequence of its pages, and saving the revised file.
+- Competition note: the SERP includes established PDF brands and specialist organisers, so the broad query is competitive. The article differentiates itself by targeting the online how-to intent and accurately documenting PDF Master's text-entry workflow. No numeric competition or demand claim is made because OpenSEO metrics were unavailable.
+- Content mapping: How to Reorder PDF Pages Online: Change the Page Order with PDF Master (blog/reorder-pdf-pages-online.html).
+- Product-fit note: PDF Master's current Reorder Pages tool accepts one PDF and requires a complete comma-separated sequence containing every original page position exactly once, for example 3, 1, 2, 4. It creates a separate download named pdf-master-reordered.pdf. The current interface does not provide thumbnail drag-and-drop, page omission, range shortcuts, or adding pages from another PDF. The article states these limits.
+- Public SERP references reviewed: https://www.sejda.com/organize-pdf ; https://smallpdf.com/organize-pdf ; https://www.pdfwix.com/organize-pdf ; https://www.panapdf.com/tools/organize-pdf ; https://codanics.com/tools/organize-pdf/ .
+
+Avoid repeating the compression, merging, splitting, rotation, page-numbering, page-deletion, watermarking, or page-reordering topics. Check this content map and the live blog index before choosing future articles.
