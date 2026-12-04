@@ -32,3 +32,7 @@ PDF to Word, Word to PDF, OCR, encrypted PDF password protection, user accounts,
 ## Privacy note
 
 PDF processing runs in the browser. The app loads its JavaScript libraries from public CDNs, so an internet connection is needed. This project does not currently include server-side file storage or account management.
+
+## Tool pages
+
+Each tool has its own page for search engines and direct links: merge-pdf.html, split-pdf.html, rotate-pdf.html, compress-pdf.html, pdf-to-images.html, images-to-pdf.html, add-page-numbers-to-pdf.html, add-watermark-to-pdf.html, delete-pdf-pages.html, reorder-pdf-pages.html and pdf-to-text.html. They share app.js; `<body data-tool="...">` selects the tool. All of them are listed in sitemap.xml.
