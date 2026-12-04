@@ -15,7 +15,7 @@ const config={
  merge:{title:"Merge PDF files",desc:"Combine multiple PDFs into one document in your chosen order.",hint:"Select two or more PDF files",accept:"application/pdf,.pdf",multiple:true,button:"Merge PDFs"},
  split:{title:"Split PDF pages",desc:"Save selected pages as a separate PDF. Use ranges such as 1-3, 5, 8-10.",hint:"Select one PDF file",accept:"application/pdf,.pdf",multiple:false,button:"Split PDF"},
  rotate:{title:"Rotate PDF pages",desc:"Rotate every page in your PDF by 90, 180 or 270 degrees.",hint:"Select one PDF file",accept:"application/pdf,.pdf",multiple:false,button:"Rotate PDF"},
- compress:{title:"Compress PDF",desc:"Reduce PDF size by rendering pages as compressed images. Visual layout is retained, but text will no longer be selectable or searchable.",hint:"Select one PDF file",accept:"application/pdf,.pdf",multiple:false,button:"Compress PDF"},
+ compress:{title:"Compress PDF",desc:"Reduce PDF size by re-compressing the large images inside it. Text, links and bookmarks are kept. A Maximum option converts pages to images for the smallest size.",hint:"Select one PDF file",accept:"application/pdf,.pdf",multiple:false,button:"Compress PDF"},
  "to-images":{title:"PDF to Images",desc:"Convert each PDF page into a PNG image and download them in a ZIP file.",hint:"Select one PDF file",accept:"application/pdf,.pdf",multiple:false,button:"Convert to Images"},
  "from-images":{title:"Images to PDF",desc:"Combine JPG and PNG images into one PDF document.",hint:"Select one or more images",accept:"image/png,image/jpeg,.png,.jpg,.jpeg",multiple:true,button:"Create PDF"},
  "page-numbers":{title:"Add PDF Page Numbers",desc:"Add a page number to the bottom center of every page.",hint:"Select one PDF file",accept:"application/pdf,.pdf",multiple:false,button:"Add Page Numbers"},
@@ -43,7 +43,7 @@ function renderOptions(){
  if(currentTool==="split"){const wrap=document.createElement("div");wrap.className="option-field";const label=document.createElement("label");label.htmlFor="page-ranges";label.textContent="Pages to extract (example: 1-3, 5, 8-10)";const field=document.createElement("input");field.id="page-ranges";field.placeholder="1-3, 5";field.value="1";wrap.append(label,field);area.append(wrap);}
  if(currentTool==="rotate")addOption("Rotation angle","rotation-angle",["90","180","270"],["90° clockwise","180°","270° clockwise"]);
  if(currentTool==="to-images")addOption("Image quality","image-scale",["1","1.5","2"],["Standard","High","Very high"]);
- if(currentTool==="compress"){addOption("Compression level","compression-level",["small","balanced","clear"],["Smaller file (lower quality)","Balanced (recommended)","Clearer pages (larger file)"]);const p=document.createElement("p");p.className="muted";p.textContent="Important: real compression converts each page into a JPEG image. The pages should look similar, but text will no longer be selectable or searchable, and forms, links and bookmarks may not be preserved. If the compressed file is not smaller, the original PDF is downloaded unchanged.";area.append(p);}
+ if(currentTool==="compress"){addOption("Compression level","compression-level",["balanced","small","clear","maximum"],["Balanced (recommended)","Smaller file (lower image quality)","Clearer images (larger file)","Maximum (pages become images)"]);const p=document.createElement("p");p.className="muted";p.textContent="Balanced, Smaller and Clearer re-compress the large images inside your PDF and keep text selectable, links and bookmarks. Maximum turns every page into an image for the smallest size, but text is no longer selectable or searchable. If the result is not smaller, your original PDF is downloaded unchanged.";area.append(p);}
  if(currentTool==="page-numbers"){const wrap=document.createElement("div");wrap.className="option-field";const label=document.createElement("label");label.htmlFor="number-start";label.textContent="Starting number";const field=document.createElement("input");field.id="number-start";field.type="number";field.min="1";field.value="1";wrap.append(label,field);area.append(wrap);}
  if(currentTool==="watermark"){const wrap=document.createElement("div");wrap.className="option-field";const label=document.createElement("label");label.htmlFor="watermark-text";label.textContent="Watermark text";const field=document.createElement("input");field.id="watermark-text";field.maxLength=80;field.placeholder="CONFIDENTIAL";wrap.append(label,field);area.append(wrap);addOption("Watermark opacity","watermark-opacity",["0.15","0.25","0.4"],["Light","Medium","Dark"]);}
  if(currentTool==="delete-pages"){const wrap=document.createElement("div");wrap.className="option-field";const label=document.createElement("label");label.htmlFor="delete-ranges";label.textContent="Pages to delete (example: 2, 4-6)";const field=document.createElement("input");field.id="delete-ranges";field.placeholder="2, 4-6";wrap.append(label,field);area.append(wrap);}
@@ -178,11 +178,139 @@ async function compressParallel(pdfjs,original,settings,total){
   workers.forEach(w=>w.terminate());if(url)URL.revokeObjectURL(url);
  }
 }
+const SMART_LEVELS={small:{max:1000,quality:0.5},balanced:{max:1500,quality:0.65},clear:{max:2200,quality:0.8}};
+async function inflateBytes(bytes){
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+ return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+function pngUnfilter(data,rowBytes,rows,bpp){
+ const out=new Uint8Array(rowBytes*rows);let pos=0;
+ for(let y=0;y<rows;y++){
+  const ft=data[pos++],row=y*rowBytes,prev=row-rowBytes;
+  for(let x=0;x<rowBytes;x++){
+   const raw=data[pos++],a=x>=bpp?out[row+x-bpp]:0,b=y>0?out[prev+x]:0,c=(x>=bpp&&y>0)?out[prev+x-bpp]:0;
+   let v;
+   if(ft===0)v=raw;else if(ft===1)v=raw+a;else if(ft===2)v=raw+b;else if(ft===3)v=raw+((a+b)>>1);
+   else if(ft===4){const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);v=raw+((pa<=pb&&pa<=pc)?a:(pb<=pc?b:c));}
+   else throw Error("Unsupported PNG filter");
+   out[row+x]=v&255;
+  }
+ }
+ return out;
+}
+function pdfNum(v){return v&&typeof v.asNumber==="function"?v.asNumber():NaN;}
+function imageInfo(obj){
+ const L=PDFLib,dict=obj.dict,get=k=>dict.lookup(L.PDFName.of(k));
+ if(String(get("Subtype"))!=="/Image")return null;
+ if(get("ImageMask")||get("Mask")||get("Decode"))return null;
+ if(pdfNum(get("BitsPerComponent"))!==8)return null;
+ const width=pdfNum(get("Width")),height=pdfNum(get("Height"));
+ if(!(width>0&&height>0))return null;
+ let filter=get("Filter");
+ if(filter instanceof L.PDFArray){if(filter.size()!==1)return null;filter=filter.lookup(0);}
+ const fname=String(filter);
+ if(fname!=="/DCTDecode"&&fname!=="/FlateDecode")return null;
+ const cs=get("ColorSpace");let comps=0;
+ if(cs instanceof L.PDFName){const n=String(cs);comps=n==="/DeviceRGB"?3:n==="/DeviceGray"?1:0;}
+ else if(cs instanceof L.PDFArray&&String(cs.lookup(0))==="/ICCBased"){const s=cs.lookup(1);comps=s&&s.dict?pdfNum(s.dict.lookup(L.PDFName.of("N"))):0;}
+ if(comps!==1&&comps!==3)return null;
+ return {dict,width,height,fname,comps,cs};
+}
+async function decodeToCanvas(info,bytes){
+ const {width,height,fname,comps,dict}=info;
+ if(fname==="/DCTDecode"){
+  let bmp;
+  try{bmp=await createImageBitmap(new Blob([bytes],{type:"image/jpeg"}),{imageOrientation:"none"});}
+  catch(e){bmp=await createImageBitmap(new Blob([bytes],{type:"image/jpeg"}));}
+  if(bmp.width!==width||bmp.height!==height){if(bmp.close)bmp.close();return null;}
+  return {source:bmp,done:()=>{if(bmp.close)bmp.close();}};
+ }
+ let parms=dict.lookup(PDFLib.PDFName.of("DecodeParms"));
+ if(parms instanceof PDFLib.PDFArray)parms=parms.size()===1?parms.lookup(0):null;
+ const predictor=parms&&parms.get?pdfNum(parms.lookup(PDFLib.PDFName.of("Predictor"))):NaN;
+ const pred=isNaN(predictor)?1:predictor;
+ if(pred!==1&&pred<10)return null;
+ if(parms&&parms.get){const colors=pdfNum(parms.lookup(PDFLib.PDFName.of("Colors"))),bpc=pdfNum(parms.lookup(PDFLib.PDFName.of("BitsPerComponent"))),cols=pdfNum(parms.lookup(PDFLib.PDFName.of("Columns")));
+  if((!isNaN(colors)&&colors!==comps)||(!isNaN(bpc)&&bpc!==8)||(!isNaN(cols)&&cols!==width))return null;}
+ let raw=await inflateBytes(bytes);
+ const rowBytes=width*comps;
+ if(pred>=10){if(raw.length<(rowBytes+1)*height)return null;raw=pngUnfilter(raw,rowBytes,height,comps);}
+ else if(raw.length<rowBytes*height)return null;
+ const c=document.createElement("canvas");c.width=width;c.height=height;
+ const ctx=c.getContext("2d");const img=ctx.createImageData(width,height),d=img.data;
+ for(let i=0,p=0,q=0;i<width*height;i++){
+  if(comps===3){d[q++]=raw[p++];d[q++]=raw[p++];d[q++]=raw[p++];}else{const g=raw[p++];d[q++]=g;d[q++]=g;d[q++]=g;}
+  d[q++]=255;
+ }
+ ctx.putImageData(img,0,0);
+ return {source:c,done:()=>{c.width=1;c.height=1;}};
+}
+async function smartCompress(original,level){
+ if(!window.PDFLib||typeof DecompressionStream==="undefined"||typeof createImageBitmap==="undefined")return null;
+ const cfg=SMART_LEVELS[level]||SMART_LEVELS.balanced,L=PDFLib;
+ const pdf=await L.PDFDocument.load(await original.arrayBuffer(),{updateMetadata:false});
+ const items=pdf.context.enumerateIndirectObjects().filter(([,o])=>o instanceof L.PDFRawStream);
+ let candidates=[];
+ for(const [ref,obj] of items){const info=imageInfo(obj);if(info&&obj.contents.length>=15000)candidates.push({ref,obj,info});}
+ let replaced=0;
+ for(let i=0;i<candidates.length;i++){
+  const {ref,obj,info}=candidates[i];
+  setStatus("Compressing images "+(i+1)+" of "+candidates.length+"…");
+  let decoded=null,canvas=null;
+  try{
+   decoded=await decodeToCanvas(info,obj.contents);
+   if(!decoded)continue;
+   const ratio=Math.min(1,cfg.max/Math.max(info.width,info.height));
+   const nw=Math.max(1,Math.round(info.width*ratio)),nh=Math.max(1,Math.round(info.height*ratio));
+   canvas=document.createElement("canvas");canvas.width=nw;canvas.height=nh;
+   const ctx=canvas.getContext("2d",{alpha:false});
+   ctx.fillStyle="#fff";ctx.fillRect(0,0,nw,nh);ctx.imageSmoothingQuality="high";ctx.drawImage(decoded.source,0,0,nw,nh);
+   const blob=await new Promise(r=>canvas.toBlob(r,"image/jpeg",cfg.quality));
+   if(!blob)continue;
+   const bytes=new Uint8Array(await blob.arrayBuffer());
+   if(bytes.length>=obj.contents.length*0.9)continue;
+   const dict=obj.dict;
+   dict.set(L.PDFName.of("Filter"),L.PDFName.of("DCTDecode"));
+   dict.delete(L.PDFName.of("DecodeParms"));
+   dict.set(L.PDFName.of("Width"),L.PDFNumber.of(nw));dict.set(L.PDFName.of("Height"),L.PDFNumber.of(nh));
+   if(info.comps===1)dict.set(L.PDFName.of("ColorSpace"),L.PDFName.of("DeviceRGB"));
+   dict.set(L.PDFName.of("Length"),L.PDFNumber.of(bytes.length));
+   pdf.context.assign(ref,L.PDFRawStream.of(dict,bytes));
+   replaced++;
+  }catch(err){console.warn("Skipped one image:",err);}
+  finally{if(decoded)decoded.done();if(canvas){canvas.width=1;canvas.height=1;}}
+ }
+ setStatus("Saving compressed PDF…");
+ const bytes=await pdf.save({useObjectStreams:true});
+ return {bytes,replaced,images:candidates.length};
+}
+async function finishCompression(original,compressed,note){
+ if(compressed.byteLength>=original.size){
+  await saveDownload(await original.arrayBuffer(),original.name);
+  return "Compression did not make the PDF smaller. Your original file ("+sizeText(original.size)+") was downloaded unchanged. "+note;
+ }
+ const saved=original.size-compressed.byteLength;
+ await saveDownload(compressed,"pdf-master-compressed.pdf");
+ return "Compression complete: "+sizeText(original.size)+" reduced to "+sizeText(compressed.byteLength)+" (saved "+sizeText(saved)+", "+((saved/original.size)*100).toFixed(1)+"%). "+note;
+}
 async function optimizePdf(){
- if(!window.pdfjsLib)throw Error("The PDF rendering library did not load. Refresh the page and try again.");
  const original=selectedFiles[0];
  const level=document.getElementById("compression-level").value;
- const settings={small:{scale:1,quality:0.55},balanced:{scale:1.25,quality:0.70},clear:{scale:1.5,quality:0.82}}[level]||{scale:1.25,quality:0.70};
+ if(level!=="maximum"){
+  let result=null;
+  try{result=await smartCompress(original,level);}
+  catch(err){console.warn("Smart compression failed:",err);}
+  if(!result)return "This PDF could not be compressed while keeping its text (it may be password-protected or in an unsupported format). Try the Maximum option, which turns pages into images. Your file was not changed.";
+  if(result.images===0)return "This PDF has no large images to shrink, so its size cannot be reduced without turning pages into images. Text, links and forms were kept. For a smaller file, choose Maximum (pages become images and text is no longer selectable). Your file was not changed.";
+  const note="Text, links and bookmarks were kept. "+result.replaced+" of "+result.images+" images were re-compressed.";
+  if(result.bytes.byteLength>=original.size*0.98)return "Compression saved almost nothing ("+sizeText(original.size)+" to "+sizeText(result.bytes.byteLength)+"). Images are already well compressed. Choose Smaller or Maximum for a bigger reduction. Your file was not changed.";
+  return finishCompression(original,result.bytes,note);
+ }
+ return rasterCompress(original);
+}
+async function rasterCompress(original){
+ if(!window.pdfjsLib)throw Error("The PDF rendering library did not load. Refresh the page and try again.");
+ const settings={scale:1.5,quality:0.6};
  const pdfjs=await pdfjsLib.getDocument({data:new Uint8Array(await original.arrayBuffer())}).promise;
  const out=await PDFLib.PDFDocument.create();
  const total=pdfjs.numPages;
@@ -203,14 +331,7 @@ async function optimizePdf(){
   newPage.drawImage(image,{x:0,y:0,width:item.width,height:item.height});
  }
  const compressed=await out.save({useObjectStreams:true});
- if(compressed.byteLength>=original.size){
-  await saveDownload(await original.arrayBuffer(),original.name);
-  return "Compression did not make the PDF smaller. Your original file ("+sizeText(original.size)+") was downloaded unchanged.";
- }
- const saved=original.size-compressed.byteLength;
- const percent=((saved/original.size)*100).toFixed(1);
- await saveDownload(compressed,"pdf-master-compressed.pdf");
- return "Compression complete: "+sizeText(original.size)+" reduced to "+sizeText(compressed.byteLength)+" (saved "+sizeText(saved)+", "+percent+"%). Pages are image-based, so text is not selectable or searchable.";
+ return finishCompression(original,compressed,"Pages are now images, so text is not selectable or searchable.");
 }
 async function pdfToImages(){
  if(!window.pdfjsLib||!window.JSZip)throw Error("A conversion library did not load. Check your internet connection and refresh.");

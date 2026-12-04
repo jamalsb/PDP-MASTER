@@ -7,7 +7,7 @@ A browser-based PDF toolkit. Selected files are processed locally in the user's 
 - **Merge PDF:** combine multiple PDF files in their selected order.
 - **Split PDF:** extract selected page numbers or ranges, for example `1-3, 5, 8-10`.
 - **Rotate PDF:** rotate all pages by 90, 180, or 270 degrees.
-- **Compress / Optimize PDF:** re-save the document using PDF object streams. This is basic optimization, not guaranteed image compression, so the resulting file may not always be smaller.
+- **Compress PDF:** re-compresses the large JPEG and PNG-type images inside the PDF (and reduces oversized ones) while keeping text, links and bookmarks. A "Maximum" option converts pages to images for the smallest size, but text is then no longer selectable. If the result is not smaller, the original file is returned unchanged. PDFs with no large images (text-only) cannot be reduced in the standard modes.
 - **PDF to Images:** render PDF pages as PNG images and package them into a ZIP file.
 - **Images to PDF:** combine JPG and PNG images into a PDF.
 
