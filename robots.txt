@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pdp-master.jamalsb176.workers.dev/sitemap.xml

@@ -1,199 +1,46 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Learn how to add page numbers to a PDF online with PDF Master. Set a starting number, number every page, and check the finished file before sharing.">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://pdp-master.jamalsb176.workers.dev/blog/add-page-numbers-to-pdf.html">
-<meta property="og:type" content="article">
-<meta property="og:title" content="How to Add Page Numbers to a PDF Online | PDF Master">
-<meta property="og:description" content="Learn how to add page numbers to a PDF online with PDF Master. Set a starting number, number every page, and check the finished file before sharing.">
-<meta property="og:image" content="https://cdn.shopify.com/s/files/1/0654/4972/1922/files/pdf-master-add-page-numbers-hero.webp?v=1795923116">
-<meta name="twitter:card" content="summary_large_image">
-<title>How to Add Page Numbers to a PDF Online | PDF Master</title>
-<style>
-:root{color-scheme:dark;--bg:#101827;--panel:#172338;--text:#eaf0fb;--muted:#aab8ce;--accent:#9bbcff;--line:#2a3b55}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 system-ui,-apple-system,Segoe UI,sans-serif}
-header,main,footer{width:min(900px,calc(100% - 36px));margin:auto}
-header{padding:22px 0;border-bottom:1px solid var(--line)}
-header a,footer a,a{color:var(--accent)}
-header a,footer a{text-decoration:none}
-.brand{font-weight:750;color:var(--text)}
-main{padding:34px 0 60px}
-.crumb,.meta{color:var(--muted);font-size:13px}
-.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
-h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;letter-spacing:-.035em;margin:12px 0 18px}
-h2{font-size:1.55rem;line-height:1.3;margin-top:38px}
-h3{font-size:1.12rem;margin-top:25px}
-p,li{color:#d3deef}
-.intro{font-size:1.12rem;color:#c2d0e5}
-.callout,.cta,.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:24px 0}
-.toc a{color:var(--accent)}
-.cta a{display:inline-block;background:#dce8ff;color:#142039;font-weight:750;padding:10px 16px;border-radius:8px;text-decoration:none;margin-top:8px}
-.hero{margin:24px 0 30px}
-.hero img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px}
-.hero figcaption{color:var(--muted);font-size:13px;margin-top:8px}
-table{width:100%;border-collapse:collapse;margin:18px 0}
-th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
-th{background:var(--panel)}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13px}
-</style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"How to Add Page Numbers to a PDF Online: A Step-by-Step Guide","description":"Learn how to add page numbers to a PDF online with PDF Master. Set a starting number, number every page, and check the finished file before sharing.","image":"https://cdn.shopify.com/s/files/1/0654/4972/1922/files/pdf-master-add-page-numbers-hero.webp?v=1795923116","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Organization","name":"PDF Master"},"publisher":{"@type":"Organization","name":"PDF Master"}}
-</script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827">
+<meta name="google-site-verification" content="ih7xAvQuD1fyv9Mhi1TLHtmZBy_EUKMWjGDBK3rfd08">
+<meta name="description" content="Add page numbers to every page of a PDF, starting from any number you choose. Free, private and done in your browser.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://pdp-master.jamalsb176.workers.dev/add-page-numbers-to-pdf.html">
+<title>Add Page Numbers to PDF Online Free | PDF Master</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Free PDF Master"><meta property="og:title" content="Add Page Numbers to PDF Online Free | PDF Master"><meta property="og:description" content="Add page numbers to every page of a PDF, starting from any number you choose. Free, private and done in your browser."><meta property="og:url" content="https://pdp-master.jamalsb176.workers.dev/add-page-numbers-to-pdf.html"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Add Page Numbers - Free PDF Master", "url": "https://pdp-master.jamalsb176.workers.dev/add-page-numbers-to-pdf.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "description": "Add page numbers to every page of a PDF, starting from any number you choose. Free, private and done in your browser.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free PDF Master", "item": "https://pdp-master.jamalsb176.workers.dev/"}, {"@type": "ListItem", "position": 2, "name": "Add Page Numbers", "item": "https://pdp-master.jamalsb176.workers.dev/add-page-numbers-to-pdf.html"}]}]}</script>
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js" defer></script>
 </head>
-<body>
-<header><a class="brand" href="../index.html">PDF Master</a> · <a href="index.html">Blog</a></header>
+<body data-tool="page-numbers">
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">P</span> Free PDF Master</a><span class="privacy-note"><span class="status-dot"></span> Files stay on your device</span></header>
 <main>
-<p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Add PDF page numbers</p>
-<p class="eyebrow">PDF Tips &amp; Guides</p>
-<h1>How to Add Page Numbers to a PDF Online: A Step-by-Step Guide</h1>
-<p class="meta">PDF Tips &amp; Guides · November 29, 2026 · 7 minute read</p>
-<p class="intro">Page numbers make reports, class notes, manuals, proposals, and scanned documents easier to follow. If your PDF has no numbering, you can add a simple sequence before you share or print it. This guide shows how to add page numbers to a PDF online with PDF Master, choose a starting number, and check the finished copy. It also explains exactly what the current tool can and cannot customize.</p>
-
-<figure class="hero">
-<img src="https://cdn.shopify.com/s/files/1/0654/4972/1922/files/pdf-master-add-page-numbers-hero.webp?v=1795923116" alt="Three overlapping PDF document pages with blue page-number markers along their lower edges, illustrating how numbering helps organize a document" width="800" height="450" loading="eager" fetchpriority="high" decoding="async">
-<figcaption>Clear page numbering helps readers refer to the right part of a long document.</figcaption>
-</figure>
-
-<div class="callout"><strong>Quick answer:</strong> Open PDF Master, select the <strong>Page Numbers</strong> tool, choose one PDF, enter the number you want on the first page, and click <strong>Add Page Numbers</strong>. The tool places a plain number at the bottom center of every page and downloads a new PDF.</div>
-
-<div class="cta">
-<strong>Ready to number a document?</strong>
-<p>Open PDF Master and choose Page Numbers from the tool navigation. Keep your original file until you have checked the numbered copy.</p>
-<a href="../index.html#tool-card">Open PDF Master</a>
-</div>
-
-<nav class="toc" aria-label="Table of contents">
-<strong>In this guide</strong>
-<ul>
-<li><a href="#why">Why add page numbers to a PDF?</a></li>
-<li><a href="#before">What to check before numbering</a></li>
-<li><a href="#steps">How to add page numbers to a PDF online</a></li>
-<li><a href="#starting-number">Choose a starting number</a></li>
-<li><a href="#tool-limits">What PDF Master page numbering includes</a></li>
-<li><a href="#cover-page">What if the cover page should stay unnumbered?</a></li>
-<li><a href="#privacy">Privacy and keeping your original file</a></li>
-<li><a href="#troubleshooting">Common problems and fixes</a></li>
-<li><a href="#faq">Frequently asked questions</a></li>
-</ul>
+<section class="hero"><p class="eyebrow">FREE ONLINE PDF TOOL</p><h1>Add page numbers to a PDF</h1><p class="hero-copy">Number every page at the bottom center. You can start counting from any number.</p><p class="free-tools-note"><strong>FILES STAY ON YOUR DEVICE · FREE TO USE</strong></p></section>
+<nav class="tool-nav" aria-label="PDF tools">
+<button class="tool-tab active" data-tool="merge">Merge</button><button class="tool-tab" data-tool="split">Split</button><button class="tool-tab" data-tool="rotate">Rotate</button><button class="tool-tab" data-tool="compress">Compress</button><button class="tool-tab" data-tool="to-images">PDF to Images</button><button class="tool-tab" data-tool="from-images">Images to PDF</button><button class="tool-tab" data-tool="page-numbers">Page Numbers</button><button class="tool-tab" data-tool="watermark">Watermark</button><button class="tool-tab" data-tool="delete-pages">Delete Pages</button><button class="tool-tab" data-tool="reorder">Reorder Pages</button><button class="tool-tab" data-tool="to-text">PDF to Text</button>
 </nav>
-
-<h2 id="why">Why add page numbers to a PDF?</h2>
-<p>Page numbers give readers a quick way to find, discuss, and reference information. They are especially useful when a document is printed, shared with a group, or reviewed during a meeting. A numbered PDF also makes it easier to say which page needs an update instead of describing its position in the file.</p>
-<p>Common reasons to insert page numbers in a PDF include:</p>
-<ul>
-<li><strong>Reports and proposals:</strong> readers can refer to a specific page during a review.</li>
-<li><strong>Study notes and handouts:</strong> students can keep a printed set in the correct order.</li>
-<li><strong>Guides and manuals:</strong> instructions are easier to follow when someone can identify a page quickly.</li>
-<li><strong>Scanned paperwork:</strong> a page sequence helps people navigate a long collection of scans.</li>
-<li><strong>Combined documents:</strong> a single numbered sequence can make several sections feel like one complete file.</li>
-</ul>
-<p>Numbering is most useful after the document's pages are in their final order. If you still need to move, remove, or combine pages, finish those changes first and add the numbers afterwards.</p>
-
-<h2 id="before">What to check before numbering a PDF</h2>
-<p>A minute of preparation can prevent duplicate numbers or a footer that is difficult to read. Before you start, check these points:</p>
-<ol>
-<li><strong>Save a separate original.</strong> Keep an untouched copy in case you want to change the numbering or return to the unnumbered document.</li>
-<li><strong>Confirm the page order.</strong> Look through the PDF and make sure the pages are arranged correctly. If you need to extract or rearrange content, use the <a href="how-to-split-pdf-online.html">PDF splitting guide</a> first.</li>
-<li><strong>Look for existing page numbers.</strong> If the document already has printed numbers in its footer, adding another set may create duplicates.</li>
-<li><strong>Check the bottom margin.</strong> PDF Master places numbers at the bottom center. Make sure that area is not covered by a footer, signature, stamp, or important note.</li>
-<li><strong>Decide the first number.</strong> The starting number is the value that will appear on the first page of the selected PDF. For a normal document, that is usually 1.</li>
-</ol>
-
-<h2 id="steps">How to add page numbers to a PDF online with PDF Master</h2>
-<p>The PDF Master page-numbering tool has a short workflow. It accepts one PDF at a time and adds a sequential number to every page in that file.</p>
-<ol>
-<li><strong>Open PDF Master.</strong> Visit the <a href="../index.html">PDF Master homepage</a> in your browser.</li>
-<li><strong>Select Page Numbers.</strong> In the tool navigation, tap <strong>Page Numbers</strong>. The tool heading will show <strong>Add PDF Page Numbers</strong>.</li>
-<li><strong>Choose one PDF file.</strong> Tap the file area and select the document from your device. The page-numbering tool works with one PDF per run.</li>
-<li><strong>Set the starting number.</strong> Find the <strong>Starting number</strong> field. It begins at 1. Leave it as it is for normal numbering, or enter another positive whole number if the sequence should continue from an earlier section.</li>
-<li><strong>Click Add Page Numbers.</strong> Start the process and wait for it to finish. PDF Master prepares a new numbered PDF for download.</li>
-<li><strong>Open and review the download.</strong> Check the first page, a page from the middle, and the final page. Confirm that the numbers are in the right order and do not cover existing content.</li>
-</ol>
-<p>You do not need to type every page number yourself. The tool adds the next number automatically as it moves through the pages. If you select a starting number of 5, for example, the first page receives 5, the next receives 6, and the sequence continues from there.</p>
-
-<h2 id="starting-number">Choose a starting number for your PDF pages</h2>
-<p>The starting number controls the value printed on the first page of the PDF you select. It does not choose which physical page receives a number. PDF Master numbers every page, beginning with the value you enter.</p>
-<table>
-<thead><tr><th>Your situation</th><th>Starting number</th><th>What happens</th></tr></thead>
-<tbody>
-<tr><td>A new document with no earlier section</td><td>1</td><td>The pages are numbered 1, 2, 3, and so on.</td></tr>
-<tr><td>A second file that follows a 12-page first part</td><td>13</td><td>The second file begins at 13 and continues in sequence.</td></tr>
-<tr><td>An appendix that should continue after page 28</td><td>29</td><td>The appendix PDF begins with 29.</td></tr>
-</tbody>
-</table>
-<p>Use a whole number greater than zero. If you enter a blank, decimal, zero, or negative value, the tool will ask you to correct it. If you are not sure which number to use, start with 1 and check the result before sharing it.</p>
-
-<h2 id="tool-limits">What PDF Master page numbering includes</h2>
-<p>The current PDF Master tool is intentionally simple. It adds a plain, dark-gray number in an 11-point Helvetica font at the bottom center of every page. You can change the starting number, but the other layout choices are fixed.</p>
-<table>
-<thead><tr><th>Feature</th><th>Current behavior</th></tr></thead>
-<tbody>
-<tr><td>Starting number</td><td>Yes. Enter a positive whole number.</td></tr>
-<tr><td>Pages numbered</td><td>Every page in the selected PDF.</td></tr>
-<tr><td>Position</td><td>Bottom center.</td></tr>
-<tr><td>Number style</td><td>Plain sequential numbers such as 1, 2, 3.</td></tr>
-<tr><td>Skip the cover page</td><td>Not available in the current tool.</td></tr>
-<tr><td>Choose a page range</td><td>Not available in the current tool.</td></tr>
-<tr><td>Custom format or font</td><td>Not available in the current tool.</td></tr>
-</tbody>
-</table>
-<p>This matters if you need a specific academic, legal, or company format. For example, the current tool does not create labels such as “Page 1 of 12”, Roman numerals, or numbers aligned to the left or right. It also does not let you leave only selected pages unnumbered. Check these requirements before using the tool for a document with a strict formatting standard.</p>
-
-<h2 id="cover-page">What if the cover page should stay unnumbered?</h2>
-<p>The current PDF Master page-numbering tool adds a number to every page, so it cannot leave a cover page blank while numbering the pages that follow. If you need a single PDF with an unnumbered cover and a numbered main section, use a PDF editor that supports page ranges or a multi-step workaround.</p>
-<p>One possible workaround with PDF Master is to separate the cover from the body, number the body file, and then combine the two files again:</p>
-<ol>
-<li>Use the <a href="how-to-split-pdf-online.html">Split PDF tool</a> to save the cover page as one PDF.</li>
-<li>Use Split again to save the remaining pages as a separate PDF.</li>
-<li>Open the body PDF with Page Numbers and set its starting number to 1.</li>
-<li>Use the <a href="how-to-merge-pdf-files-online.html">Merge PDF guide</a> to combine the cover first and the numbered body second.</li>
-<li>Check the file order and every page before sharing the combined document.</li>
-</ol>
-<p>This workaround creates a new combined file, so keep the original and review the result carefully. If you need complex numbering rules, selected page ranges, or different number styles in different sections, a dedicated PDF editor with those controls will be a better fit.</p>
-
-<h2 id="privacy">Privacy and keeping your original file</h2>
-<p>PDFs can contain personal, school, or work information. Before using any online PDF service, check how it handles documents. Some services send files to a remote server; others process them in the browser on your device. These are different privacy models.</p>
-<p>PDF Master is designed to process selected files locally in your browser. The homepage explains that files stay on your device rather than being uploaded to the application's server. Keep your browser up to date, use a device you trust, and follow any document-handling rules that apply to your work or school files.</p>
-<p>Adding page numbers does not replace your original document. Save the downloaded numbered copy under a new name, open it in a PDF reader, and keep the original until you are sure the new file is complete and readable. If you also need to correct page orientation, see <a href="rotate-pdf-pages-online.html">how to rotate PDF pages</a>. If the final file is too large to share, read the <a href="how-to-compress-pdf-files.html">PDF compression guide</a> and check the compressed copy afterwards.</p>
-
-<h2 id="troubleshooting">Common page-numbering problems and fixes</h2>
-<h3>The numbers cover text in the footer</h3>
-<p>PDF Master places the number at the bottom center. If your document already has a footer, page label, signature, or other content in that area, the new number may overlap it. Check the original pages before numbering. If the bottom margin is already busy, use a tool that lets you choose another position.</p>
-<h3>The first number is not what you expected</h3>
-<p>The Starting number field sets the value on the first page of the selected PDF, not the page number printed in the original document. If a second section should continue after page 12, enter 13 before you run the tool. Then check the first and last pages of the output.</p>
-<h3>There are two sets of page numbers</h3>
-<p>This usually happens when the original PDF already contains visible page numbers. The tool adds a new number; it does not detect or erase existing footer text. Keep the original and use a document editor that can remove or cover the old numbering if you need to replace it.</p>
-<h3>The numbers are out of date after pages are changed</h3>
-<p>Page numbers are added to the PDF as content. If you later insert, remove, or reorder pages, the printed sequence may no longer match the new order. Finish page edits first, then run numbering again on the final document.</p>
-<h3>The PDF does not process</h3>
-<p>Make sure the file opens in a PDF reader and is not damaged or restricted in a way that prevents editing. Try a fresh copy of the original file. If the document still fails, do not keep retrying on the only copy; use another PDF editor and retain the original for reference.</p>
-
-<h2 id="faq">Frequently asked questions</h2>
-<h3>Can I add page numbers to a PDF for free?</h3>
-<p>PDF Master provides a page-numbering tool on its homepage. Select Page Numbers, choose one PDF, set the starting number, and click Add Page Numbers. Review the downloaded file before you use it.</p>
-<h3>Can I add page numbers to every page at once?</h3>
-<p>Yes. The current PDF Master tool adds a sequential number to every page in the selected PDF. It does not offer a page-range selector.</p>
-<h3>Can I start numbering from 5 or 10?</h3>
-<p>Yes. Enter the positive whole number you want in the Starting number field. The first page receives that value and the following pages continue in order.</p>
-<h3>Can I skip the first page or cover?</h3>
-<p>Not directly with the current PDF Master tool. It numbers every page. To keep a cover unnumbered, use a PDF editor with page-range controls or follow the split, number, and merge workaround described above.</p>
-<h3>Can I put page numbers at the top or on the right side?</h3>
-<p>No. PDF Master currently places plain numbers at the bottom center. A different PDF editor is needed if you require another position, font, or numbering format.</p>
-<h3>Does adding page numbers make a scanned PDF searchable?</h3>
-<p>No. Page numbering adds visible numbers, but it does not recognize the words in scanned images. If you need searchable text, you need an OCR process designed to recognize text in scans.</p>
-<h3>Will the tool change my original PDF?</h3>
-<p>Keep your original file separately. PDF Master creates a numbered copy for download, so you can compare the new version with the source before sharing it.</p>
-
-<h2>Final thoughts</h2>
-<p>Adding page numbers is a small change that can make a long PDF easier to read, print, and discuss. With PDF Master, you can number every page in a simple sequence and choose the number that should appear first. The current tool keeps the layout fixed at the bottom center, so check whether that suits your document before you begin.</p>
-<p>When the page order is final, open the <a href="../index.html#tool-card">PDF Master Page Numbers tool</a>, create the numbered copy, and review it from beginning to end. For other document tasks, you can also read the guides to <a href="how-to-merge-pdf-files-online.html">merging PDFs</a>, <a href="how-to-split-pdf-online.html">splitting PDFs</a>, <a href="rotate-pdf-pages-online.html">rotating pages</a>, and <a href="how-to-compress-pdf-files.html">compressing PDF files</a>.</p>
+<a class="all-tools-link" href="#all-tools">All Tools ↓</a>
+<section class="tool-card" id="tool-card">
+<div class="tool-heading"><div class="tool-icon" id="tool-icon">＋</div><div><p class="eyebrow" id="tool-number">PDF TOOL 01</p><h2 id="tool-title">Merge PDF files</h2><p class="muted" id="tool-description">Combine multiple PDFs into one document in your chosen order.</p></div></div>
+<label class="drop-zone" id="drop-zone" for="file-input"><span class="upload-icon">↑</span><strong id="upload-title">Choose PDF files</strong><span class="muted">or drag and drop them here</span><span class="file-hint" id="file-hint">PDF files only</span></label>
+<input id="file-input" type="file" accept="application/pdf,.pdf" multiple hidden>
+<div id="options" class="options"></div>
+<div id="file-area" class="file-area" hidden><div class="file-area-heading"><strong>Selected files</strong><span id="file-count" class="muted"></span></div><ol id="file-list" class="file-list"></ol></div>
+<div class="actions"><button id="run-button" class="primary-button" type="button" disabled>Merge PDFs</button><button id="clear-button" class="secondary-button" type="button" disabled>Clear files</button></div>
+<p id="status" class="status" role="status" aria-live="polite">Select at least two PDF files to get started.</p>
+</section>
+<section class="coming-note tool-info"><h2>How to use Add Page Numbers</h2><ol><li>Choose one PDF file.</li><li>Enter the starting number.</li><li>Press the button and download the numbered PDF.</li></ol><h2>Questions</h2><h3>Can I start from a number other than 1?</h3><p class="muted">Yes. Set the starting number before you run the tool.</p><h3>Where is the number placed?</h3><p class="muted">At the bottom center of each page.</p><p class="muted">Read the full guide: <a href="blog/add-page-numbers-to-pdf.html">Add Page Numbers guide</a>.</p></section><section class="all-tools" id="all-tools"><div class="all-tools-head"><p class="eyebrow">EVERYTHING IN ONE PLACE</p><h2>All Tools</h2><p class="muted">Tap any tool to open it.</p></div><div class="tool-grid" id="tool-grid"></div></section>
+<nav class="coming-note" aria-label="All PDF tools"><h2>All PDF tools</h2><ul class="tool-links-list"><li><a href="merge-pdf.html">Merge PDF</a></li><li><a href="split-pdf.html">Split PDF</a></li><li><a href="rotate-pdf.html">Rotate PDF</a></li><li><a href="compress-pdf.html">Compress PDF</a></li><li><a href="pdf-to-images.html">PDF to Images</a></li><li><a href="images-to-pdf.html">Images to PDF</a></li><li><a href="add-page-numbers-to-pdf.html">Add Page Numbers</a></li><li><a href="add-watermark-to-pdf.html">Add Watermark</a></li><li><a href="delete-pdf-pages.html">Delete Pages</a></li><li><a href="reorder-pdf-pages.html">Reorder Pages</a></li><li><a href="pdf-to-text.html">PDF to Text</a></li></ul></nav><section class="coming-note" id="guides"><h2>PDF guides</h2><p class="muted">Step-by-step help for common PDF tasks:</p><ul><li><a href="blog/how-to-merge-pdf-files-online.html">How to merge PDF files online</a></li><li><a href="blog/how-to-split-pdf-online.html">How to split a PDF online</a></li><li><a href="blog/how-to-compress-pdf-files.html">How to compress PDF files</a></li><li><a href="blog/rotate-pdf-pages-online.html">How to rotate PDF pages</a></li><li><a href="blog/reorder-pdf-pages-online.html">How to reorder PDF pages</a></li><li><a href="blog/delete-pages-from-pdf.html">How to delete pages from a PDF</a></li><li><a href="blog/add-watermark-to-pdf.html">How to add a watermark to a PDF</a></li><li><a href="blog/add-page-numbers-to-pdf.html">How to add page numbers to a PDF</a></li></ul></section>
+<section class="privacy-card"><span class="lock-icon">▣</span><div><strong>Privacy comes first</strong><p class="muted">Your selected files are processed locally in your browser. They are not uploaded to our application server.</p></div></section>
+<section class="coming-note"><strong>More tools planned</strong><p class="muted">New tools and features may be introduced over time. Current tools are available free to use.</p></section>
 </main>
-<footer>
-<p><a href="index.html">Back to the PDF Master Blog</a> · <a href="../index.html">PDF Master Home</a></p>
-</footer>
-</body>
-</html>
+<footer class="site-footer"><div>© <span id="year"></span> Free PDF Master</div><nav aria-label="Legal and information pages"><a href="blog/index.html">Blog</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="disclaimer.html">Disclaimer</a><a href="cookie-policy.html">Cookie Policy</a></nav></footer>
+<style>
+.free-tools-note{display:inline-block;margin:16px 0 0;padding:9px 14px;border:1px solid rgba(91,190,151,.45);border-radius:999px;color:#a9f0ce;font-size:12px;letter-spacing:.04em}.site-footer{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:1080px;margin:auto;padding:22px 24px;border-top:1px solid rgba(255,255,255,.08);color:#9aabc6;font-size:12px}
+.site-footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 18px}
+.site-footer a{color:#b7c7ed;text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+</style>
+</body></html>
