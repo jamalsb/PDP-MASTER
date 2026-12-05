@@ -92,3 +92,17 @@ Keyword selection:
 - Public SERP references reviewed: https://www.sejda.com/organize-pdf ; https://smallpdf.com/organize-pdf ; https://www.pdfwix.com/organize-pdf ; https://www.panapdf.com/tools/organize-pdf ; https://codanics.com/tools/organize-pdf/ .
 
 Avoid repeating the compression, merging, splitting, rotation, page-numbering, page-deletion, watermarking, or page-reordering topics. Check this content map and the live blog index before choosing future articles.
+
+
+## 5 December 2026: Free PDF to PNG conversion
+
+- Market/language: United States / English.
+- Approved-bank primary keyword: `pdf to png converter free`.
+- Supporting phrases: `free pdf to png converter`; `convert pdf pages to png free`; `convert pdf to png online free`; `free online pdf to png tool`; `save pdf as png free`.
+- Search intent: tool-seeking / task completion. Searchers want each PDF page exported as an image for slides, design files, notes, or sharing.
+- Metrics: the approved Semrush US snapshot dated 2026-12-03 reports 1,900 monthly searches, KD 54, CPC USD 0.55, and competition 0.49 for the primary phrase. These are saved historical values, not fresh live metrics. The supporting phrase `free pdf to png converter` has saved volume 1,600, KD 50, CPC USD 0.84, and competition 0.64.
+- Fresh public SERP review (2026-12-05): PDFkitt, FreeToolr, BatchSet, PDFTina, PDFBase, and PDF24 results emphasize page-by-page PNG output, quality/resolution, ZIP downloads, local processing, and file/page limitations. This supports direct task-completion intent; it does not establish numeric ranking difficulty beyond the approved snapshot.
+- Product fit: PDF Master's current tool accepts one PDF, renders every page to PNG at Standard (1x), High (1.5x), or Very high (2x), and downloads all images in `pdf-master-images.zip`. It has no page-range selector, multi-PDF batch conversion, or JPG export. Rendering is client-side with PDF.js; JSZip packages the images.
+- Content mapping: How to Convert PDF to PNG for Free: A Practical Online Guide (`blog/convert-pdf-to-png-free.html`).
+- Topic cluster status: USED. Supporting phrases must not be recycled as separate article topics.
+- Research URLs: https://pdfkitt.com/pdf-to-png/ ; https://freetoolr.com/pdf/pdf-to-png/ ; https://batchset.com/tools/pdf-to-png ; https://pdftina.com/pdf-to-png/ ; https://www.pdfbase.io/tools/pdf-to-png ; https://tools.pdf24.org/en/pdf-to-png .

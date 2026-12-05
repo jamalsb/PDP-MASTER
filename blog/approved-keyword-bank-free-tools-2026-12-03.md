@@ -14,7 +14,9 @@ This is a 60-phrase keyword bank, not 60 independent article topics. Phrases are
 
 Only rows marked **Measured** have Semrush metrics. Rows marked **Candidate** are relevant long-tail suggestions and have no verified volume, CPC, or difficulty yet. Never invent metrics for candidate rows.
 
-## Cluster 1: Free PDF to PNG / image conversion
+## Cluster 1: Free PDF to PNG / image conversion — USED 2026-12-05
+
+Published guide: [How to Convert PDF to PNG for Free](convert-pdf-to-png-free.html). Primary keyword: `pdf to png converter free`. All remaining phrases in this cluster are supporting terms only and must not become separate articles.
 
 | # | Keyword | Role | US monthly volume | KD | CPC USD | Competition | Evidence |
 |---:|---|---|---:|---:|---:|---:|---|
