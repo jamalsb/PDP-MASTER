@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#101827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- document icon mark -->
+  <g transform="translate(96,165)">
+    <rect x="0" y="0" width="220" height="300" rx="22" fill="#16233d"/>
+    <path d="M150 0l70 70h-50a20 20 0 0 1-20-20z" fill="#20365b"/>
+    <text x="110" y="200" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="700" fill="#5bd6a0" text-anchor="middle">P</text>
+  </g>
+
+  <text x="380" y="300" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="700" fill="#f3f6fb">Free PDF Master</text>
+  <text x="380" y="360" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#9aabc6">Merge, split, rotate, compress &amp; convert PDFs</text>
+  <text x="380" y="405" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#9aabc6">— free, private, right in your browser.</text>
+
+  <text x="380" y="485" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="600" fill="#73dfb1">pdp-master.jamalsb176.workers.dev</text>
+</svg>
